@@ -95,10 +95,22 @@ const TOTAL_COUNT = ALL_ITEMS.length;
 
 const STORAGE_KEY = "designhelper_checked_v1";
 
-// Подхвачено из экспортированных ассетов Figma (MCP Figma Desktop).
-// Если ассеты не доступны — используем fallback символ ниже.
-const TICK_ICON_URL =
-  "http://localhost:3845/assets/fc2fe0efccb5ae1d270675452d32c6c088753abe.svg";
+/** Галочка из макета: 16×16 внутри чекбокса 20×20 */
+const TICK_ICON_SRC = "/images/tick-01-stroke-rounded.svg";
+
+/** Разделитель между секциями: сегменты 8×1px, зазор 8px, скругление (как капсулы). */
+function SectionDashDivider() {
+  const count = 40;
+  return (
+    <div className="my-[24px] flex w-full justify-center overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-hidden>
+      <div className="flex w-max gap-[8px]">
+        {Array.from({ length: count }).map((_, i) => (
+          <div key={i} className="h-px w-[8px] shrink-0 rounded-full bg-[#e5e7eb]" />
+        ))}
+      </div>
+    </div>
+  );
+}
 
 function usePrefersReducedMotion() {
   const [reduced, setReduced] = useState(false);
@@ -211,17 +223,23 @@ export default function Home() {
   const resetDisabled = doneCount === 0;
 
   return (
-    <main className="min-h-screen bg-background px-4 py-10 text-foreground sm:px-8">
+    <main className="min-h-screen bg-background px-8 py-10 text-foreground">
+      {/* Колонка макс. 704px по центру; на узком экране — с боковыми 32px (px-8 на main) */}
       <div className="mx-auto w-full max-w-[704px]">
-        <section className="px-0">
-          <h1 className="text-[32px] font-semibold leading-[48px] text-[#030712]">
-            Чеклист дизайнера
-          </h1>
-          <p className="mt-1 text-[16px] leading-[24px] text-[#4b5563]">
-            Чек-лист для самопроверки макетов в Figma при сдаче готовой задачи
-          </p>
+        <header className="px-8">
+          <div className="mx-auto w-full max-w-[640px]">
+            <h1 className="text-[32px] font-semibold leading-[48px] text-[#030712]">
+              Чеклист дизайнера
+            </h1>
+            <p className="mt-1 text-[16px] leading-[24px] text-[#4b5563]">
+              Чек-лист для самопроверки макетов в Figma при сдаче готовой задачи
+            </p>
+          </div>
+        </header>
 
-          <div className="mt-[24px] rounded-[16px] bg-[#f3f4f6] px-[32px] py-[24px]">
+        {/* Серый блок 704px; внутри боковые паддинги 32px (px-8) */}
+        <div className="mt-[24px] w-full max-w-[704px] rounded-[16px] bg-[#f3f4f6] px-8 py-[24px]">
+          <div className="w-full">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-[4px] text-[18px] leading-[28px] not-italic">
                 <span className="font-medium text-[#030712]">Выполнено</span>
@@ -268,7 +286,10 @@ export default function Home() {
               })}
             </div>
           </div>
+        </div>
 
+        <section className="px-8">
+          <div className="mx-auto w-full max-w-[640px]">
           {checklistSections.map((section, sectionIndex) => {
             const sStat = statById.get(section.id);
             if (!sStat) return null;
@@ -276,9 +297,7 @@ export default function Home() {
             const isAfterFirst = sectionIndex > 0;
             return (
               <div key={section.id}>
-                {isAfterFirst ? (
-                  <div className="my-[24px] border-t border-dashed border-[#e5e7eb]" />
-                ) : null}
+                {isAfterFirst ? <SectionDashDivider /> : null}
 
                 <div className="mt-[24px]">
                   <div className="flex items-center justify-between">
@@ -290,13 +309,13 @@ export default function Home() {
                     </div>
                   </div>
 
-                  <div className="mt-[16px] flex flex-col gap-[10px]">
+                  <div className="mt-[16px] flex flex-col gap-4">
                     {section.items.map((item) => {
                       const isDone = !!checked[item.id];
                       return (
                         <label
                           key={item.id}
-                          className="flex cursor-pointer gap-[10px] items-start text-left"
+                          className="flex cursor-pointer gap-2 items-start text-left"
                         >
                           <input
                             type="checkbox"
@@ -306,17 +325,19 @@ export default function Home() {
                           />
 
                           <span
-                            className="mt-[2px] flex size-[20px] shrink-0 items-center justify-center rounded-[4px]"
+                            className="flex size-[20px] shrink-0 items-center justify-center rounded-[4px]"
                             style={{
                               background: isDone ? "#2fcc71" : "#e5e7eb",
                             }}
                           >
                             {isDone ? (
                               <img
-                                src={TICK_ICON_URL}
+                                src={TICK_ICON_SRC}
                                 alt=""
-                                className="size-[16px] object-contain"
-                                style={{ filter: "brightness(0) invert(1)" }}
+                                width={16}
+                                height={16}
+                                className="size-4 shrink-0 object-contain"
+                                decoding="async"
                               />
                             ) : null}
                           </span>
@@ -337,6 +358,7 @@ export default function Home() {
               </div>
             );
           })}
+          </div>
         </section>
       </div>
     </main>
