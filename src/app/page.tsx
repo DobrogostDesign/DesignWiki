@@ -223,10 +223,10 @@ export default function Home() {
   const resetDisabled = doneCount === 0;
 
   return (
-    <main className="min-h-screen bg-background px-8 py-10 text-foreground">
-      {/* Колонка макс. 704px по центру; на узком экране — с боковыми 32px (px-8 на main) */}
+    <main className="min-h-screen bg-background px-4 py-10 text-foreground lg:px-8">
+      {/* Мобильный / планшет: боковые 16px (px-4); от lg — 32px (px-8) */}
       <div className="mx-auto w-full max-w-[704px]">
-        <header className="px-8">
+        <header className="px-4 lg:px-8">
           <div className="mx-auto w-full max-w-[640px]">
             <h1 className="text-[32px] font-semibold leading-[48px] text-[#030712]">
               Чеклист дизайнера
@@ -237,8 +237,8 @@ export default function Home() {
           </div>
         </header>
 
-        {/* Серый блок 704px; внутри боковые паддинги 32px (px-8) */}
-        <div className="mt-[24px] w-full max-w-[704px] rounded-[16px] bg-[#f3f4f6] px-8 py-[24px]">
+        {/* Серый блок: внутри 16px до lg, дальше 32px */}
+        <div className="mt-[24px] w-full max-w-[704px] rounded-[16px] bg-[#f3f4f6] px-4 py-[24px] lg:px-8">
           <div className="w-full">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-[4px] text-[18px] leading-[28px] not-italic">
@@ -288,7 +288,7 @@ export default function Home() {
           </div>
         </div>
 
-        <section className="px-8">
+        <section className="px-4 lg:px-8">
           <div className="mx-auto w-full max-w-[640px]">
           {checklistSections.map((section, sectionIndex) => {
             const sStat = statById.get(section.id);
