@@ -11,16 +11,12 @@ type ChecklistSection = {
   id: string;
   title: string;
   items: ChecklistItem[];
-  linkLabel?: string;
-  linkHref?: string;
 };
 
 const checklistSections: ChecklistSection[] = [
   {
     id: "general",
     title: "Общее",
-    linkLabel: undefined,
-    linkHref: undefined,
     items: [
       {
         id: "general-1",
@@ -41,8 +37,6 @@ const checklistSections: ChecklistSection[] = [
   {
     id: "sections",
     title: "Секции",
-    linkLabel: "Правила нейминга",
-    linkHref: "#",
     items: [
       { id: "sections-1", label: "Корректные названия и цвета секций" },
       {
@@ -54,8 +48,6 @@ const checklistSections: ChecklistSection[] = [
   {
     id: "frames",
     title: "Фреймы",
-    linkLabel: "Правила оформления",
-    linkHref: "#",
     items: [
       { id: "frames-1", label: "Время применены верно" },
       {
@@ -83,8 +75,6 @@ const checklistSections: ChecklistSection[] = [
   {
     id: "after-review",
     title: "После ревью",
-    linkLabel: undefined,
-    linkHref: undefined,
     items: [
       { id: "review-1", label: "Все ссылки аннотаций работают корректно" },
       { id: "review-2", label: "Все действия, логика и переходы описаны аннотациями" },
