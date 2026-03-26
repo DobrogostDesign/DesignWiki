@@ -82,18 +82,13 @@ const checklistSections: ChecklistSection[] = [
   },
 ];
 
-const DEFAULT_CHECKED: Record<string, boolean> = {
-  "general-1": true,
-  "general-2": true,
-  "general-4": true,
-  "general-5": true,
-  "sections-2": true,
-};
+const DEFAULT_CHECKED: Record<string, boolean> = {};
 
 const ALL_ITEMS = checklistSections.flatMap((section) => section.items);
 const TOTAL_COUNT = ALL_ITEMS.length;
 
-const STORAGE_KEY = "designhelper_checked_v1";
+/** v2: сброс прежних «выбранных по умолчанию» и чистый дефолт без галочек */
+const STORAGE_KEY = "designhelper_checked_v2";
 
 /** Галочка из макета: 16×16 внутри чекбокса 20×20 */
 const TICK_ICON_SRC = "/images/tick-01-stroke-rounded.svg";
@@ -315,11 +310,11 @@ export default function Home() {
                       return (
                         <label
                           key={item.id}
-                          className="flex cursor-pointer gap-2 items-start text-left"
+                          className="flex cursor-pointer gap-2 items-start text-left outline-none focus-within:outline-none focus-visible:outline-none"
                         >
                           <input
                             type="checkbox"
-                            className="sr-only"
+                            className="sr-only outline-none focus:outline-none"
                             checked={isDone}
                             onChange={(e) => handleToggle(item.id, e.target.checked)}
                           />
